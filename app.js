@@ -1260,9 +1260,9 @@
   // ==================== INITIALIZATION & GLOBAL EVENTS ====================
   function init() {
     const FONT_MODES = [
-      { key: 'mali', label: '🌸 ฟอนต์: มะลิน่ารัก' },
-      { key: 'itim', label: '🎈 ฟอนต์: ไอติมการ์ตูน' },
-      { key: 'kodchasan', label: '🧸 ฟอนต์: กชสารหัวกลม' }
+      { key: 'mali', label: '🌸 มะลิ' },
+      { key: 'itim', label: '🎈 ไอติม' },
+      { key: 'kodchasan', label: '🧸 กชสาร' }
     ];
     const savedFont = localStorage.getItem('en120002_font');
     const savedFontIdx = FONT_MODES.findIndex(f => f.key === savedFont);
@@ -1282,6 +1282,11 @@
     applyFontMode();
     applyUnitTheme();
     updateStarUI();
+
+    document.getElementById('heroLogoImg')?.addEventListener('click', () => {
+      playTone('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // Hero Badges Modal
     document.getElementById('openBadgesBtn').addEventListener('click', () => {
@@ -1334,14 +1339,14 @@
     slowBtn.addEventListener('click', () => {
       state.slowSpeech = !state.slowSpeech;
       slowBtn.classList.toggle('active', state.slowSpeech);
-      slowBtn.textContent = state.slowSpeech ? '🐢 เสียงช้า 0.75x' : '🐇 เสียงปกติ 1.0x';
+      slowBtn.textContent = state.slowSpeech ? '🐢 0.75x' : '🐇 1.0x';
     });
 
     const sfxBtn = document.getElementById('toggleSfxBtn');
     sfxBtn.addEventListener('click', () => {
       state.sfxEnabled = !state.sfxEnabled;
       sfxBtn.classList.toggle('active', state.sfxEnabled);
-      sfxBtn.textContent = state.sfxEnabled ? '🔔 เสียงเกม: เปิด' : '🔕 เสียงเกม: ปิด';
+      sfxBtn.textContent = state.sfxEnabled ? '🔔 เสียงเกม' : '🔕 ปิดเสียง';
     });
 
     document.getElementById('fontUpBtn').addEventListener('click', () => {
@@ -1544,7 +1549,7 @@
     const installBtn = document.getElementById('installPwaBtn');
     if (installBtn) {
       if (window.matchMedia('(display-mode: standalone)').matches) {
-        installBtn.textContent = '✅ พร้อมใช้ออฟไลน์';
+        installBtn.textContent = '✅ ออฟไลน์';
       }
       installBtn.addEventListener('click', async () => {
         if (deferredInstallPrompt) {

@@ -107,17 +107,17 @@ textarea::placeholder {
   opacity: 1;
 }
 
-/* ==================== KAWAII ADVENTURE HEADER ==================== */
+/* ==================== KAWAII SLIM COMMAND HEADER ==================== */
 .board-header {
   background: linear-gradient(135deg, #0369A1 0%, #0284C7 48%, #0EA5E9 100%);
   color: #FFFFFF;
-  padding: 0.85rem 1.4rem 1rem;
-  box-shadow: 0 6px 0 #075985, 0 12px 28px rgba(3, 105, 161, 0.25);
+  padding: 0.32rem 1rem 0.38rem;
+  box-shadow: 0 3px 0 #075985, 0 6px 14px rgba(3, 105, 161, 0.18);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
 }
 
 .header-inner {
@@ -126,37 +126,40 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
-  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .brand-thumb {
-  width: 66px;
-  height: 66px;
-  border-radius: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   object-fit: cover;
-  border: 3.5px solid #FEF08A;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+  border: 2px solid #FEF08A;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
   background: #fff;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .brand-thumb:hover {
   transform: rotate(-6deg) scale(1.08);
 }
 
-.course-pill-row {
+.brand-meta {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.15rem;
+  gap: 0.42rem;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 
 .course-pill {
@@ -164,97 +167,100 @@ textarea::placeholder {
   background: #FACC15;
   color: #1E293B;
   font-weight: 700;
-  font-size: 0.8rem;
-  padding: 0.12rem 0.75rem;
+  font-size: 0.74rem;
+  padding: 0.08rem 0.5rem;
   border-radius: 999px;
-  box-shadow: 0 3px 0 #CA8A04;
+  box-shadow: 0 2px 0 #CA8A04;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .star-counter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid #FDE047;
+  gap: 0.28rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid #FDE047;
   color: #FEF9C3;
   font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.1rem 0.75rem;
+  font-size: 0.76rem;
+  padding: 0.1rem 0.55rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: transform 0.18s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s, background 0.15s;
 }
 
 .star-counter-pill:hover {
-  transform: scale(1.06);
-  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .brand-meta h1 {
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-}
-
-.brand-meta p {
-  font-size: 0.88rem;
-  color: #E0F2FE;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
 }
 
 .toolbar-controls {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  gap: 0.32rem;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .ctrl-btn {
   background: rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 0 rgba(7, 89, 133, 0.55);
-  padding: 0.42rem 0.8rem;
-  border-radius: 14px;
-  font-size: 0.86rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 0 rgba(7, 89, 133, 0.5);
+  padding: 0.22rem 0.55rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
+  white-space: nowrap;
   transition: transform 0.12s ease, background 0.15s;
   user-select: none;
 }
 
 .ctrl-btn:hover {
   background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .ctrl-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(7, 89, 133, 0.55);
+  box-shadow: 0 1px 0 rgba(7, 89, 133, 0.5);
 }
 
 .ctrl-btn.active {
   background: #FDE047;
   color: #1E293B;
   border-color: #FEF08A;
-  box-shadow: 0 4px 0 #CA8A04;
+  box-shadow: 0 2px 0 #CA8A04;
 }
 
 .ctrl-btn.pwa-btn {
   background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
   color: #1E293B;
   border-color: #FEF9C3;
-  box-shadow: 0 4px 0 #CA8A04;
+  box-shadow: 0 2px 0 #CA8A04;
 }
 
 /* ==================== RAINBOW CANDY NAVIGATION TABS ==================== */
 .nav-bar {
   max-width: 1440px;
-  margin: 1.15rem auto 0;
+  margin: 0.75rem auto 0;
   padding: 0 1.25rem;
 }
 
@@ -1622,6 +1628,8 @@ textarea::placeholder {
 }
 
 @media (max-width: 1100px) {
+  .board-header { padding: 0.3rem 0.65rem 0.35rem; }
+  .header-inner, .brand-meta, .toolbar-controls { flex-wrap: wrap; }
   .nav-tabs { grid-template-columns: repeat(3, 1fr); }
   .unit-selector, .gallery-grid, .signs-grid, .sound-options-grid { grid-template-columns: repeat(2, 1fr); }
   .two-col-board, .gobag-layout, .map-game-grid, .idcard-builder, .phone-sim-layout { grid-template-columns: 1fr; }

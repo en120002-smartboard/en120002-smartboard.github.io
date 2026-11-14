@@ -21,28 +21,25 @@
   <canvas id="confettiCanvas"></canvas>
   <div id="starToast" class="star-toast">⭐ ยอดเยี่ยม! ได้รับดาวสะสมเพิ่ม!</div>
 
-  <!-- ==================== SMARTBOARD TOP COMMAND BAR ==================== -->
+  <!-- ==================== SMARTBOARD SLIM TOP COMMAND BAR ==================== -->
   <header class="board-header">
     <div class="header-inner">
       <div class="brand-group">
-        <img src="assets/cover_hero.jpg" alt="Cover Hero" class="brand-thumb" id="heroLogoImg">
+        <img src="assets/cover_hero.jpg" alt="Cover Hero" class="brand-thumb" id="heroLogoImg" title="คลิกเพื่อเลื่อนกลับขึ้นด้านบนสุด">
         <div class="brand-meta">
-          <div class="course-pill-row">
-            <span class="course-pill">✨ รายวิชาเลือกเสรี พต120002 • ประถมศึกษา</span>
-            <button id="openBadgesBtn" class="star-counter-pill" title="คลิกดูเหรียญตราผู้พิชิตภัยพิบัติ!">
-              ⭐ ดาวสะสม: <span id="starCountText">0</span> ดวง • <span id="heroRankText">นักสำรวจน้อย</span> 🏆
-            </button>
-          </div>
-          <h1>🌈 Interactive Smartboard: ภาษาอังกฤษพิชิตภัยพิบัติ</h1>
-          <p>English for Natural Disaster Survival — สื่อกระดานอัจฉริยะแสนสนุกคู่หนังสือเรียน ครบทั้ง 4 บท!</p>
+          <span class="course-pill">พต120002</span>
+          <h1 title="Interactive Smartboard: English for Natural Disaster Survival — รายวิชาเลือกเสรี พต120002 ประถมศึกษา (ครบ 4 บท)">ภาษาอังกฤษพิชิตภัยพิบัติ</h1>
+          <button id="openBadgesBtn" class="star-counter-pill" title="คลิกดูเหรียญตราผู้พิชิตภัยพิบัติ!">
+            ⭐ <span id="starCountText">0</span> • <span id="heroRankText">🌱 นักสำรวจน้อย</span>
+          </button>
         </div>
       </div>
 
       <div class="toolbar-controls">
-        <button id="installPwaBtn" class="ctrl-btn pwa-btn" title="ติดตั้งไว้บนหน้าจอมือถือ/แท็บเล็ต เพื่อเปิดสอนได้แม้ไม่มีอินเทอร์เน็ต">📲 ติดตั้งแอป</button>
-        <button id="toggleFontBtn" class="ctrl-btn active" title="คลิกเพื่อสลับฟอนต์น่ารัก 3 สไตล์ (มะลิน่ารัก / ไอติมการ์ตูน / กชสารหัวกลม)">🌸 ฟอนต์: มะลิน่ารัก</button>
-        <button id="toggleSlowBtn" class="ctrl-btn" title="สลับความเร็วเสียงพูดภาษาอังกฤษ">🐇 เสียงปกติ 1.0x</button>
-        <button id="toggleSfxBtn" class="ctrl-btn active" title="เปิด/ปิดเอฟเฟกต์เสียงประกอบเกม">🔔 เสียงเกม: เปิด</button>
+        <button id="installPwaBtn" class="ctrl-btn pwa-btn" title="ติดตั้งไว้บนหน้าจอมือถือ/แท็บเล็ต เพื่อเปิดสอนได้แม้ไม่มีอินเทอร์เน็ต">📲 แอปออฟไลน์</button>
+        <button id="toggleFontBtn" class="ctrl-btn active" title="คลิกเพื่อสลับฟอนต์น่ารัก 3 สไตล์ (มะลิน่ารัก / ไอติมการ์ตูน / กชสารหัวกลม)">🌸 มะลิ</button>
+        <button id="toggleSlowBtn" class="ctrl-btn" title="สลับความเร็วเสียงพูดภาษาอังกฤษ (ปกติ 1.0x / ช้า 0.75x)">🐇 1.0x</button>
+        <button id="toggleSfxBtn" class="ctrl-btn active" title="เปิด/ปิดเอฟเฟกต์เสียงประกอบเกม">🔔 เสียงเกม</button>
         <button id="fontDownBtn" class="ctrl-btn" title="ลดขนาดตัวอักษรบนกระดาน">A-</button>
         <button id="fontUpBtn" class="ctrl-btn" title="ขยายขนาดตัวอักษรสำหรับจอหน้าห้อง">A+</button>
         <button id="fullscreenBtn" class="ctrl-btn" title="แสดงผลเต็มจอบนกระดานอัจฉริยะ">⛶ เต็มจอ</button>

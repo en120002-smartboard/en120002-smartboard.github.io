@@ -1,4 +1,4 @@
-const CACHE_NAME = 'en120002-board-v3';
+const CACHE_NAME = 'en120002-board-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
