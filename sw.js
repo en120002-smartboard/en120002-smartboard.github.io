@@ -1,4 +1,4 @@
-const CACHE_NAME = 'en120002-board-v1';
+const CACHE_NAME = 'en120002-board-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -44,12 +44,27 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+
+  // Cache Google Fonts stylesheets & font binaries for offline cute typography
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.match(event.request).then(cached => {
+        const net = fetch(event.request).then(res => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          return res;
+        }).catch(() => cached);
+        return cached || net;
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   const isCodeOrHtml = /\.(html|js|css|webmanifest)$/i.test(url.pathname) || url.pathname.endsWith('/');
 
   if (isCodeOrHtml) {
-    // Network-first so teacher/curriculum updates show immediately when online, fallback to offline cache
     event.respondWith(
       fetch(event.request)
         .then(res => {
@@ -60,7 +75,6 @@ self.addEventListener('fetch', event => {
         .catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
     );
   } else {
-    // Cache-first for optimized illustrations & icons
     event.respondWith(
       caches.match(event.request).then(cached => {
         if (cached) return cached;

@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F4C81">
+  <meta name="theme-color" content="#0284C7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="พต120002 Board">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&family=Mitr:wght@400;500;600;700&family=Sarabun:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -15,22 +18,31 @@
 </head>
 <body>
 
+  <canvas id="confettiCanvas"></canvas>
+  <div id="starToast" class="star-toast">⭐ ยอดเยี่ยม! ได้รับดาวสะสมเพิ่ม!</div>
+
   <!-- ==================== SMARTBOARD TOP COMMAND BAR ==================== -->
   <header class="board-header">
     <div class="header-inner">
       <div class="brand-group">
-        <img src="assets/cover_hero.jpg" alt="Cover Hero" class="brand-thumb">
+        <img src="assets/cover_hero.jpg" alt="Cover Hero" class="brand-thumb" id="heroLogoImg">
         <div class="brand-meta">
-          <span class="course-pill">รายวิชาเลือกเสรี พต120002 • ระดับประถมศึกษา</span>
-          <h1>Interactive Smartboard: ภาษาอังกฤษเพื่อเอาชีวิตรอดจากภัยพิบัติทางธรรมชาติ</h1>
-          <p>English for Natural Disaster Survival — สื่อกระดานอัจฉริยะควบคู่หนังสือเรียนครบทั้ง 4 บทเรียน</p>
+          <div class="course-pill-row">
+            <span class="course-pill">✨ รายวิชาเลือกเสรี พต120002 • ประถมศึกษา</span>
+            <button id="openBadgesBtn" class="star-counter-pill" title="คลิกดูเหรียญตราผู้พิชิตภัยพิบัติ!">
+              ⭐ ดาวสะสม: <span id="starCountText">0</span> ดวง • <span id="heroRankText">นักสำรวจน้อย</span> 🏆
+            </button>
+          </div>
+          <h1>🌈 Interactive Smartboard: ภาษาอังกฤษพิชิตภัยพิบัติ</h1>
+          <p>English for Natural Disaster Survival — สื่อกระดานอัจฉริยะแสนสนุกคู่หนังสือเรียน ครบทั้ง 4 บท!</p>
         </div>
       </div>
 
       <div class="toolbar-controls">
-        <button id="installPwaBtn" class="ctrl-btn" style="background:#FBBF24;color:#0F172A;border-color:#FBBF24" title="ติดตั้งไว้บนหน้าจอมือถือ/แท็บเล็ต เพื่อเปิดสอนได้แม้ไม่มีอินเทอร์เน็ต">📲 ติดตั้งแอป (ใช้ไม่มีเน็ต)</button>
+        <button id="installPwaBtn" class="ctrl-btn pwa-btn" title="ติดตั้งไว้บนหน้าจอมือถือ/แท็บเล็ต เพื่อเปิดสอนได้แม้ไม่มีอินเทอร์เน็ต">📲 ติดตั้งแอป</button>
+        <button id="toggleFontBtn" class="ctrl-btn active" title="สลับสไตล์ฟอนต์น่ารัก / ฟอนต์อ่านสบาย">🎨 ฟอนต์: น่ารัก</button>
         <button id="toggleSlowBtn" class="ctrl-btn" title="สลับความเร็วเสียงพูดภาษาอังกฤษ">🐇 เสียงปกติ 1.0x</button>
-        <button id="toggleSfxBtn" class="ctrl-btn active" title="เปิด/ปิดเอฟเฟกต์เสียงประกอบเกม">🔔 เอฟเฟกต์เสียง: เปิด</button>
+        <button id="toggleSfxBtn" class="ctrl-btn active" title="เปิด/ปิดเอฟเฟกต์เสียงประกอบเกม">🔔 เสียงเกม: เปิด</button>
         <button id="fontDownBtn" class="ctrl-btn" title="ลดขนาดตัวอักษรบนกระดาน">A-</button>
         <button id="fontUpBtn" class="ctrl-btn" title="ขยายขนาดตัวอักษรสำหรับจอหน้าห้อง">A+</button>
         <button id="fullscreenBtn" class="ctrl-btn" title="แสดงผลเต็มจอบนกระดานอัจฉริยะ">⛶ เต็มจอ</button>
@@ -38,38 +50,38 @@
     </div>
   </header>
 
-  <!-- ==================== 6 INTERACTIVE CLASSROOM MODULES ==================== -->
+  <!-- ==================== 6 RAINBOW CLASSROOM MODULES ==================== -->
   <nav class="nav-bar">
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="vocab">
         <span class="tab-icon">📚</span>
         <span>คลังคำศัพท์พูดได้</span>
-        <span class="tab-sub">Speaking Flashcards</span>
+        <span class="tab-sub">Speaking & Sound Game</span>
       </button>
       <button class="nav-tab" data-tab="dialogue">
-        <span class="tab-icon">💬</span>
-        <span>ประโยค & บทสนทนา</span>
+        <span class="tab-icon">🎭</span>
+        <span>ประโยค & โรงละคร</span>
         <span class="tab-sub">Role-Play Theatre</span>
       </button>
       <button class="nav-tab" data-tab="signs">
         <span class="tab-icon">🚨</span>
-        <span>ป้ายปลอดภัย & สายด่วน</span>
-        <span class="tab-sub">Safety Signs & Hotlines</span>
+        <span>ป้ายเตือน & กดโทรด่วน</span>
+        <span class="tab-sub">Signs & Phone Simulator</span>
       </button>
       <button class="nav-tab" data-tab="gobag">
         <span class="tab-icon">🎒</span>
-        <span>จัดกระเป๋าฉุกเฉิน</span>
-        <span class="tab-sub">72-Hr Go-Bag Game</span>
+        <span>เกมจัดกระเป๋าฉุกเฉิน</span>
+        <span class="tab-sub">72-Hr Go-Bag Race</span>
       </button>
       <button class="nav-tab" data-tab="map">
         <span class="tab-icon">🗺️</span>
-        <span>แผนผังอพยพ & บัตร</span>
-        <span class="tab-sub">Route Map & ID Card</span>
+        <span>ผจญภัยอพยพ & บัตร</span>
+        <span class="tab-sub">3 Missions & ID Card</span>
       </button>
       <button class="nav-tab" data-tab="quiz">
         <span class="tab-icon">🏆</span>
-        <span>เกมแข่งขันตอบคำถาม</span>
-        <span class="tab-sub">Classroom Quiz Show</span>
+        <span>ศึกชิงแชมป์ตอบคำถาม</span>
+        <span class="tab-sub">Game Show Arena</span>
       </button>
     </div>
   </nav>
@@ -77,16 +89,43 @@
   <!-- ==================== MAIN BOARD STAGE ==================== -->
   <main class="board-main">
 
-    <!-- TAB 1: SPEAKING VOCABULARY & SCENE EXPLORER -->
+    <!-- TAB 1: SPEAKING VOCABULARY & LISTEN-AND-TAP MINI GAME -->
     <section id="panel-vocab" class="tab-panel active">
       <div id="vocabUnitSelector" class="unit-selector"></div>
+
+      <!-- Fun Interactive Mini-Game & Lucky Word Bar -->
+      <div class="mode-Banner">
+        <div>
+          <strong style="font-size:1.08rem;color:#9A3412">🎮 กิจกรรมสนุกหน้าชั้นเรียนประจำบท!</strong>
+          <div style="font-size:0.88rem;color:#78350F">ฝึกฟังเสียงภาษาอังกฤษแล้วแข่งกันวิ่งมาแตะภาพคำศัพท์ หรือสุ่มคำศัพท์ท้าทายเพื่อน ๆ!</div>
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap">
+          <button id="toggleSoundGameBtn" class="btn-candy amber">🎧 เกมฟังเสียงทายคำศัพท์!</button>
+          <button id="luckyWordBtn" class="btn-candy pink">🎲 สุ่มคำศัพท์ท้าทาย 1 คำ</button>
+          <button id="playUnitVocabBtn" class="btn-candy">▶️ เล่นสไลด์ทั้งบท</button>
+        </div>
+      </div>
+
+      <!-- Listen & Tap Mini-Game Box -->
+      <div id="soundGameBox" class="sound-game-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+          <span style="background:#FEF3C7;color:#B45309;padding:0.25rem 0.85rem;border-radius:999px;font-weight:700">
+            🎧 Listen & Tap Challenge! • ตอบถูกรับ +5 ⭐
+          </span>
+          <button id="closeSoundGameBtn" class="btn-candy secondary" style="padding:0.35rem 0.8rem">✖ ปิดโหมดเกม</button>
+        </div>
+        <h3 style="font-size:1.35rem;color:#0F172A;margin-top:0.65rem" id="soundGamePrompt">ฟังเสียงคำศัพท์แล้วแตะการ์ดที่ถูกต้องเลย!</h3>
+        <div style="margin-top:0.55rem;display:flex;justify-content:center;gap:0.6rem">
+          <button id="replaySoundPromptBtn" class="btn-candy amber">🔊 ฟังเสียงโจทย์อีกครั้ง</button>
+          <button id="nextSoundRoundBtn" class="btn-candy green">➡️ สุ่มคำต่อไป</button>
+        </div>
+        <div id="soundOptionsGrid" class="sound-options-grid"></div>
+      </div>
 
       <div class="scene-showcase">
         <div class="scene-header">
           <h2 id="sceneTitle">บทที่ 1: รู้จักภัยพิบัติและคำศัพท์พื้นฐาน</h2>
-          <button id="playUnitVocabBtn" class="btn-speak" style="width:auto;padding:0.5rem 1rem">
-            ▶️ เล่นสไลด์ออกเสียงคำศัพท์ทั้งบท (Classroom Slideshow)
-          </button>
+          <span style="font-size:0.88rem;color:#0284C7;font-weight:600">👆 แตะที่ภาพเพื่อขยายใหญ่เต็มจอกลางห้อง</span>
         </div>
         <div id="sceneGallery" class="gallery-grid"></div>
       </div>
@@ -94,10 +133,10 @@
       <div class="filter-bar">
         <div class="search-box">
           <span>🔍</span>
-          <input id="vocabSearchInput" type="text" placeholder="ค้นหาคำศัพท์ภาษาอังกฤษ คำอ่าน หรือคำแปลภาษาไทย...">
+          <input id="vocabSearchInput" type="text" placeholder="พิมพ์ค้นหาคำศัพท์ คำอ่าน หรือคำแปลไทย...">
         </div>
         <div id="vocabCatChips" class="cat-chips"></div>
-        <strong id="vocabCountLabel" style="color:#475569;font-size:0.9rem"></strong>
+        <strong id="vocabCountLabel" style="color:#0284C7;font-size:0.92rem"></strong>
       </div>
 
       <div id="vocabGrid" class="vocab-grid"></div>
@@ -109,23 +148,27 @@
 
       <div class="two-col-board">
         <div class="panel-card">
-          <h3 id="sentPanelTitle">📌 โครงสร้างประโยคสำคัญ</h3>
+          <h3 id="sentPanelTitle">📌 โครงสร้างประโยคฮีโร่เอาชีวิตรอด</h3>
           <p style="font-size:0.9rem;color:#475569;margin-bottom:0.85rem">
-            แตะปุ่มฟังเสียงเพื่อฝึกออกเสียงประโยคเอาชีวิตรอดตามจังหวะที่ชัดเจน
+            แตะปุ่มฟังเสียงเพื่อออกเสียงตามทีละประโยค สะสมดาวเพิ่มความมั่นใจ!
           </p>
           <div id="sentenceList" class="sentence-list"></div>
         </div>
 
         <div class="panel-card">
-          <h3 id="dialogueTitle">🎭 โรงละครฝึกบทสนทนา</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem">
+            <h3 id="dialogueTitle" style="margin-bottom:0">🎭 โรงละครฝึกพากย์บทสนทนา</h3>
+            <button id="applauseBtn" class="btn-candy pink" style="padding:0.42rem 0.9rem">👏 ปรบมือให้นักแสดงเก่ง!</button>
+          </div>
+
           <img id="dialogueImg" src="assets/u1_earthquake.jpg" alt="Dialogue Scene" class="theatre-hero">
 
           <div class="roleplay-toolbar">
-            <button id="playDialogueBtn" class="btn-speak" style="flex:0 0 auto">▶️ เล่นบทสนทนาต่อเนื่อง</button>
-            <button id="stopDialogueBtn" class="btn-speak secondary" style="flex:0 0 auto">⏹️ หยุดเสียง</button>
-            <button id="muteNoneBtn" class="chip-btn active">🔊 เปิดเสียงทุกตัวละคร</button>
-            <button id="muteRoleABtn" class="chip-btn">🎤 นักเรียนพากย์เป็น A</button>
-            <button id="muteRoleBBtn" class="chip-btn">🎤 นักเรียนพากย์เป็น B</button>
+            <button id="playDialogueBtn" class="btn-candy" style="padding:0.45rem 0.95rem">▶️ เล่นต่อเนื่องทั้งฉาก</button>
+            <button id="stopDialogueBtn" class="btn-candy secondary" style="padding:0.45rem 0.85rem">⏹️ หยุด</button>
+            <button id="muteNoneBtn" class="chip-btn active">🔊 เปิดเสียงครบทุกคน</button>
+            <button id="muteRoleABtn" class="chip-btn">🎤 นักเรียนพากย์ A</button>
+            <button id="muteRoleBBtn" class="chip-btn">🎤 นักเรียนพากย์ B</button>
           </div>
 
           <div id="dialogueStream" class="dialogue-stream"></div>
@@ -133,22 +176,62 @@
       </div>
     </section>
 
-    <!-- TAB 3: SAFETY SIGNS & EMERGENCY HOTLINES -->
+    <!-- TAB 3: SAFETY SIGNS & INTERACTIVE EMERGENCY PHONE SIMULATOR -->
     <section id="panel-signs" class="tab-panel">
-      <div class="panel-card" style="margin-bottom:1.25rem">
-        <h3>🪧 กระดานป้ายสัญลักษณ์ความปลอดภัยสากล (Safety & Warning Signs)</h3>
-        <p style="color:#475569;margin-bottom:1rem">
-          แตะที่ป้ายสัญลักษณ์แต่ละแผ่นเพื่อฟังเสียงคำเตือนภาษาอังกฤษ และเรียนรู้สีสัญลักษณ์มาตรฐานความปลอดภัย (สีเขียว = ปลอดภัย/ทางออก, สีน้ำเงิน = จุดพักพิง, สีเหลือง = ระวัง, สีแดง = อันตราย/ห้ามเข้า)
+      <div class="panel-card" style="margin-bottom:1.3rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.6rem">
+          <h3 style="margin-bottom:0">🪧 กระดานป้ายสัญลักษณ์ความปลอดภัย & เกมนักสืบป้ายเตือน!</h3>
+          <button id="startSignDetectiveBtn" class="btn-candy amber">🕵️ เล่นเกมนักสืบค้นหาป้าย!</button>
+        </div>
+
+        <div id="signDetectiveBanner" style="display:none;background:#FEF9C3;border:3px solid #F59E0B;padding:0.9rem 1.1rem;border-radius:18px;margin-bottom:1rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <div id="signDetectiveQuestion" style="font-size:1.12rem;font-weight:700;color:#9A3412"></div>
+            <button id="nextSignQuestBtn" class="btn-candy green" style="padding:0.38rem 0.85rem">➡️ โจทย์ถัดไป</button>
+          </div>
+        </div>
+
+        <p style="color:#475569;margin-bottom:1rem;font-size:0.92rem">
+          แตะที่ป้ายสัญลักษณ์แต่ละแผ่นเพื่อฟังเสียงคำเตือนภาษาอังกฤษ (สีเขียว = ทางรอดปลอดภัย, สีน้ำเงิน = จุดพักพิง, สีเหลือง = ระวัง, สีแดง = อันตรายห้ามเข้า!)
         </p>
         <div id="signsGrid" class="signs-grid"></div>
       </div>
 
       <div class="panel-card">
-        <h3>📞 สายด่วนแจ้งเหตุฉุกเฉินของประเทศไทย (Thailand Emergency Hotlines)</h3>
-        <p style="color:#475569;margin-bottom:1rem">
-          ฝึกจำหมายเลขสายด่วนสำคัญทั้ง 4 หมายเลข พร้อมแตะปุ่มเพื่อฝึกพูดประโยคแจ้งเหตุฉุกเฉินภาษาอังกฤษ
+        <h3>📱 ห้องจำลองฝึกกดโทรศัพท์แจ้งเหตุฉุกเฉิน (Emergency Hotline Dialer)</h3>
+        <p style="color:#475569;margin-bottom:1rem;font-size:0.92rem">
+          ลองกดตัวเลขสายด่วนฉุกเฉิน (`191`, `1669`, `199`, `1784`) บนแป้นโทรศัพท์จำลองแล้วกดปุ่ม <strong>📞 โทรออก</strong> เพื่อฝึกพูดโต้ตอบภาษาอังกฤษกับเจ้าหน้าที่!
         </p>
-        <div id="hotlineGrid" class="hotline-grid"></div>
+
+        <div class="phone-sim-layout">
+          <div class="toy-phone">
+            <div class="phone-screen">
+              <div style="font-size:0.78rem;font-weight:700;color:#0284C7" id="phoneStatusLabel">📲 กดหมายเลขฉุกเฉิน</div>
+              <div class="phone-digits" id="phoneDigitsDisplay">1669</div>
+            </div>
+            <div class="phone-keypad" id="phoneKeypad">
+              <button class="key-btn" data-key="1">1</button>
+              <button class="key-btn" data-key="2">2</button>
+              <button class="key-btn" data-key="3">3</button>
+              <button class="key-btn" data-key="4">4</button>
+              <button class="key-btn" data-key="5">5</button>
+              <button class="key-btn" data-key="6">6</button>
+              <button class="key-btn" data-key="7">7</button>
+              <button class="key-btn" data-key="8">8</button>
+              <button class="key-btn" data-key="9">9</button>
+              <button class="key-btn" id="phoneClearBtn" style="background:#EF4444;font-size:0.95rem">ลบ</button>
+              <button class="key-btn" data-key="0">0</button>
+              <button class="key-btn" id="phoneCallBtn" style="background:#22C55E;font-size:1.05rem">📞 โทร</button>
+            </div>
+          </div>
+
+          <div>
+            <div id="phoneCallResultBox" style="background:#F0F9FF;border:3px solid #7DD3FC;border-radius:20px;padding:1rem 1.2rem;margin-bottom:1rem">
+              <strong style="color:#0369A1">💡 ภารกิจแนะนำ:</strong> ลองกดเบอร์ <strong>1669</strong> (รถพยาบาล) หรือ <strong>1784</strong> (สายด่วนภัยพิบัติ) บนมือถือด้านซ้าย หรือแตะการ์ดสายด่วนด้านล่างได้เลย!
+            </div>
+            <div id="hotlineGrid" class="hotline-grid"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -157,39 +240,53 @@
       <div class="gobag-layout">
         <div class="backpack-zone">
           <img src="assets/u4_gobag.jpg" alt="Emergency Go-Bag" class="backpack-Zone-img">
-          <h3 style="color:#C2410C;font-size:1.28rem">🎒 กระเป๋าฉุกเฉินยังชีพ 72 ชม.</h3>
-          <div id="bagCountText" style="font-size:1.15rem;font-weight:900;color:#0F172A;margin-top:0.25rem">0 / 9 ชิ้นที่จำเป็น</div>
+          <h3 style="color:#C2410C;font-size:1.3rem">🎒 เป้ยังชีพวิเศษ 72 ชั่วโมง!</h3>
+          <div id="bagTimerBadge" style="display:none;background:#FEE2E2;color:#DC2626;font-weight:700;padding:0.25rem 0.8rem;border-radius:999px;margin:0.35rem auto;font-size:1.05rem">
+            ⏱️ เวลาเหลือ: <span id="bagTimerSec">60</span> วินาที!
+          </div>
+          <div id="bagCountText" style="font-size:1.15rem;font-weight:700;color:#0F172A;margin-top:0.2rem">0 / 9 ชิ้นที่จำเป็น</div>
+          <div id="packedSlots" class="packed-slots"></div>
           <div class="bag-progress">
             <div id="bagProgressBar" class="bag-progress-bar"></div>
           </div>
           <div id="bagFeedback" class="bag-feedback"></div>
-          <button id="resetGoBagBtn" class="btn-speak" style="background:#EA580C;margin-top:0.8rem">🔄 สลับสิ่งของและเริ่มจัดใหม่</button>
+          <div style="display:flex;gap:0.5rem;margin-top:0.8rem;flex-wrap:wrap">
+            <button id="startBagRaceBtn" class="btn-candy amber" style="flex:1">⏱️ แข่งจับเวลา 60 วิ!</button>
+            <button id="resetGoBagBtn" class="btn-candy secondary" style="flex:1">🔄 สลับของใหม่</button>
+          </div>
         </div>
 
         <div class="panel-card">
-          <h3>✨ แตะเลือกสิ่งของที่ควรจัดใส่ "Emergency Go-Bag" (มีของจำเป็น 9 ชิ้น และสิ่งของไม่เหมาะสม 5 ชิ้น)</h3>
-          <p style="color:#475569;margin-bottom:1rem">
-            ทุกครั้งที่แตะเลือก ระบบจะออกเสียงคำศัพท์ภาษาอังกฤษอัตโนมัติพร้อมอธิบายเหตุผลด้านความปลอดภัย
+          <h3>✨ แตะเลือกสิ่งของจำเป็น 9 ชิ้นใส่เป้ฉุกเฉิน (ระวังของต้องห้าม 5 ชิ้นนะ!)</h3>
+          <p style="color:#475569;margin-bottom:1rem;font-size:0.92rem">
+            แตะปุ๊บออกเสียงคำศัพท์ภาษาอังกฤษทันที! จัดครบ 9 ชิ้นรับโบนัสดาวใหญ่ +15 ⭐ และพลุฉลองชัยชนะ!
           </p>
           <div id="gobagShelf" class="items-shelf"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: EVACUATION ROUTE NAVIGATOR & EMERGENCY ID CARD -->
+    <!-- TAB 5: 3-MISSION EVACUATION ROUTE NAVIGATOR & AVATAR ID CARD -->
     <section id="panel-map" class="tab-panel">
       <div class="map-game-grid">
         <div class="panel-card">
-          <h3>🗺️ เกมจำลองเดินตามแผนผังเส้นทางอพยพ (Evacuation Route Navigator)</h3>
-          <div id="mapStatusBox" style="padding:0.75rem 1rem;background:#F1F5F9;border-radius:12px;margin-bottom:0.85rem;font-weight:700"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem">
+            <h3 style="margin-bottom:0">🗺️ เกมผจญภัยเส้นทางอพยพ (3 ด่านภารกิจ!)</h3>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap" id="mapMissionTabs">
+              <button class="chip-btn active" data-midx="0">🌊 ด่าน 1: น้ำท่วม</button>
+              <button class="chip-btn" data-midx="1">🏚️ ด่าน 2: แผ่นดินไหว</button>
+              <button class="chip-btn" data-midx="2">⛈️ ด่าน 3: พายุไฟดับ</button>
+            </div>
+          </div>
+          <div id="mapStatusBox" style="padding:0.8rem 1rem;background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;margin-bottom:0.85rem;font-weight:600"></div>
           <div id="townGrid" class="town-grid"></div>
         </div>
 
         <div class="panel-card">
-          <h3>🧭 แผงควบคุมทิศทางภาษาอังกฤษ (Directional Commands)</h3>
-          <img src="assets/u4_map.jpg" alt="Community Evacuation Map" style="width:100%;border-radius:12px;margin-bottom:0.8rem;border:2px solid #CBD5E1">
+          <h3>🧭 แผงควบคุมทิศทางภาษาอังกฤษ (กดปุ่มจอ หรือปุ่มลูกศรคีย์บอร์ดได้!)</h3>
+          <img src="assets/u4_map.jpg" alt="Community Evacuation Map" style="width:100%;border-radius:18px;margin-bottom:0.8rem;border:3px solid #BAE6FD">
           <p style="font-size:0.9rem;color:#475569;text-align:center">
-            กดปุ่มคำสั่งบอกทิศทางด้านล่างเพื่อพาครอบครัวเดินหลบเขตน้ำท่วมและเสาไฟรั่วไปยัง <strong>Safe Shelter (🏛️)</strong>
+            เก็บไอเทมดาวโบนัส <strong>⭐</strong> ระหว่างทาง แล้วพาครอบครัวเดินไปถึง <strong>Safe Shelter (🏛️)</strong> ให้ปลอดภัย!
           </p>
 
           <div class="dpad-controls">
@@ -201,76 +298,92 @@
             <button id="btnRight" class="dpad-btn" title="Turn right!">➡️<div style="font-size:0.72rem">Turn Right</div></button>
           </div>
 
-          <button id="resetMapBtn" class="btn-speak secondary" style="width:100%">🔄 เริ่มต้นเดินจากบ้านใหม่ (Reset Route)</button>
+          <button id="resetMapBtn" class="btn-candy secondary" style="width:100%">🔄 เริ่มเดินด่านนี้ใหม่ (Reset Route)</button>
         </div>
       </div>
 
-      <!-- EMERGENCY ID CARD MAKER -->
+      <!-- EMERGENCY ID CARD MAKER WITH AVATAR -->
       <div class="panel-card">
-        <h3>🪪 กิจกรรมสร้างบัตรข้อมูลฉุกเฉินประจำตัว (My Emergency ID Card Builder — บทที่ 3)</h3>
+        <h3>🪪 สตูดิโอสร้างบัตรฮีโร่ข้อมูลฉุกเฉิน (My Emergency ID Card — บทที่ 3)</h3>
         <div class="idcard-builder">
-          <div class="form-grid">
-            <div>
-              <label for="idName">Full Name (ชื่อ-นามสกุลภาษาอังกฤษ)</label>
-              <input id="idName" type="text" value="Mali Jaidee">
+          <div>
+            <div style="font-size:0.88rem;font-weight:700;margin-bottom:0.35rem;color:#0284C7">🎨 เลือกตัวละครประจำบัตร:</div>
+            <div class="avatar-picker" id="avatarPicker">
+              <button class="avatar-opt active" data-av="👧">👧</button>
+              <button class="avatar-opt" data-av="👦">👦</button>
+              <button class="avatar-opt" data-av="🧒">🧒</button>
+              <button class="avatar-opt" data-av="🦸‍♀️">🦸‍♀️</button>
+              <button class="avatar-opt" data-av="🦸‍♂️">🦸‍♂️</button>
+              <button class="avatar-opt" data-av="🐕‍🦺">🐕‍🦺</button>
             </div>
-            <div>
-              <label for="idAge">Age (อายุ)</label>
-              <input id="idAge" type="number" value="11">
-            </div>
-            <div>
-              <label for="idBlood">Blood Group (หมู่เลือด)</label>
-              <input id="idBlood" type="text" value="O">
-            </div>
-            <div>
-              <label for="idParentPhone">Parent’s Phone (เบอร์โทรศัพท์ผู้ปกครอง)</label>
-              <input id="idParentPhone" type="text" value="081-234-5678">
-            </div>
-            <div style="grid-column:1/-1">
-              <label for="idAddress">Home Address & Landmark (ที่อยู่และจุดสังเกตใกล้บ้าน)</label>
-              <input id="idAddress" type="text" value="45 Moo 3, near Wat Klong Ha Temple">
-            </div>
-            <div style="grid-column:1/-1">
-              <label for="idAllergy">Drug / Food Allergy (ประวัติแพ้ยาหรือโรคประจำตัว)</label>
-              <input id="idAllergy" type="text" value="None (ไม่มีประวัติแพ้ยา)">
+            <div class="form-grid">
+              <div>
+                <label for="idName">Full Name (ชื่อ-นามสกุลภาษาอังกฤษ)</label>
+                <input id="idName" type="text" value="Mali Jaidee">
+              </div>
+              <div>
+                <label for="idAge">Age (อายุ)</label>
+                <input id="idAge" type="number" value="11">
+              </div>
+              <div>
+                <label for="idBlood">Blood Group (หมู่เลือด)</label>
+                <input id="idBlood" type="text" value="O">
+              </div>
+              <div>
+                <label for="idParentPhone">Parent’s Phone (เบอร์โทรผู้ปกครอง)</label>
+                <input id="idParentPhone" type="text" value="081-234-5678">
+              </div>
+              <div style="grid-column:1/-1">
+                <label for="idAddress">Home Address & Landmark (ที่อยู่และจุดสังเกตใกล้บ้าน)</label>
+                <input id="idAddress" type="text" value="45 Moo 3, near Wat Klong Ha Temple">
+              </div>
+              <div style="grid-column:1/-1">
+                <label for="idAllergy">Drug / Food Allergy (ประวัติแพ้ยาหรือโรคประจำตัว)</label>
+                <input id="idAllergy" type="text" value="None (ไม่มีประวัติแพ้ยา)">
+              </div>
             </div>
           </div>
 
           <div>
             <div class="id-preview">
               <div class="id-header">
-                <span>🆘 EMERGENCY ID CARD</span>
+                <span>🆘 EMERGENCY HERO ID CARD</span>
                 <span>พต120002</span>
               </div>
               <div class="id-body">
-                <div><strong>👤 Name:</strong> <span id="prevName"></span></div>
-                <div><strong>🎂 Age:</strong> <span id="prevAge"></span> &nbsp;|&nbsp; <strong>🩸 Blood Type:</strong> <span id="prevBlood"></span></div>
+                <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.25rem">
+                  <div id="prevAvatar" style="font-size:3rem;background:#FEF3C7;width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;border:3px solid #F59E0B">👧</div>
+                  <div>
+                    <div style="font-size:1.25rem;font-weight:700;color:#0F172A" id="prevName">Mali Jaidee</div>
+                    <div style="font-size:0.92rem;color:#475569">🎂 Age: <strong id="prevAge">11 years old</strong> • 🩸 Blood: <strong id="prevBlood">O</strong></div>
+                  </div>
+                </div>
                 <div><strong>🏠 Address:</strong> <span id="prevAddr"></span></div>
-                <div><strong>📞 Parent Contact:</strong> <span id="prevPhone" style="color:#DC2626;font-weight:900"></span></div>
+                <div><strong>📞 Parent Contact:</strong> <span id="prevPhone" style="color:#DC2626;font-weight:700"></span></div>
                 <div><strong>💊 Medical / Allergy:</strong> <span id="prevAllergy"></span></div>
               </div>
             </div>
-            <div style="display:flex;gap:0.6rem;margin-top:0.75rem">
-              <button id="speakIdCardBtn" class="btn-speak">🗣️ ฝึกพูดแนะนำตนเองตามบัตร (Speak Aloud)</button>
-              <button onclick="window.print()" class="btn-speak secondary" style="flex:0 0 auto">🖨️ พิมพ์บัตร</button>
+            <div style="display:flex;gap:0.6rem;margin-top:0.85rem">
+              <button id="speakIdCardBtn" class="btn-candy" style="flex:1">🗣️ ฝึกพูดแนะนำตนเองตามบัตร</button>
+              <button onclick="window.print()" class="btn-candy secondary">🖨️ พิมพ์บัตร</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 6: CLASSROOM QUIZ SHOW -->
+    <!-- TAB 6: KAHOOT-STYLE CLASSROOM QUIZ SHOW -->
     <section id="panel-quiz" class="tab-panel">
       <div class="quiz-header-bar">
         <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
-          <select id="quizUnitFilter" style="padding:0.6rem 0.9rem;border-radius:10px;border:2px solid #CBD5E1;font-weight:800;font-size:0.95rem">
-            <option value="all">📚 รวมทุกบทเรียน (บทที่ 1–4 ครบ 20 ข้อ)</option>
-            <option value="1">บทที่ 1: รู้จักภัยพิบัติและคำศัพท์พื้นฐาน</option>
-            <option value="2">บทที่ 2: การสื่อสารเมื่อเกิดภัยพิบัติ</option>
-            <option value="3">บทที่ 3: การสื่อสารกับเจ้าหน้าที่กู้ภัย</option>
-            <option value="4">บทที่ 4: การเตรียมพร้อมและวางแผนรับมือ</option>
+          <select id="quizUnitFilter" style="padding:0.6rem 1rem;border-radius:16px;border:3px solid #CBD5E1;font-weight:600;font-size:0.95rem;background:#FFFFFF">
+            <option value="all">🌈 รวมทุกบทเรียน (บทที่ 1–4 ครบ 20 ข้อ)</option>
+            <option value="1">📘 บทที่ 1: รู้จักภัยพิบัติและคำศัพท์พื้นฐาน</option>
+            <option value="2">📙 บทที่ 2: การสื่อสารเมื่อเกิดภัยพิบัติ</option>
+            <option value="3">📗 บทที่ 3: การสื่อสารกับเจ้าหน้าที่กู้ภัย</option>
+            <option value="4">📕 บทที่ 4: การเตรียมพร้อมและวางแผนรับมือ</option>
           </select>
-          <button id="quizModeToggle" class="btn-speak" style="width:auto;padding:0.6rem 1rem">
+          <button id="quizModeToggle" class="btn-candy pink">
             👥 โหมดแข่ง 2 ทีม (Team A vs B)
           </button>
         </div>
@@ -288,11 +401,11 @@
     <div class="modal-box">
       <img id="modalImg" src="assets/u1_disasters.jpg" alt="Spotlight" class="modal-img">
       <div class="modal-content">
-        <div id="modalTitle" style="font-weight:900;font-size:1.35rem;margin-bottom:0.65rem"></div>
+        <div id="modalTitle" style="font-weight:700;font-size:1.38rem;margin-bottom:0.65rem"></div>
         <div id="modalBody"></div>
         <div style="display:flex;justify-content:flex-end;gap:0.6rem;margin-top:1.15rem">
-          <button id="modalSpeakBtn" class="btn-speak" style="flex:0 0 auto;padding:0.6rem 1.2rem">🔊 ฟังเสียงภาษาอังกฤษ</button>
-          <button id="closeModalBtn" class="btn-speak secondary" style="flex:0 0 auto;padding:0.6rem 1.2rem">✖ ปิดหน้าต่าง</button>
+          <button id="modalSpeakBtn" class="btn-candy">🔊 ฟังเสียงภาษาอังกฤษ</button>
+          <button id="closeModalBtn" class="btn-candy secondary">✖ ปิดหน้าต่าง</button>
         </div>
       </div>
     </div>
