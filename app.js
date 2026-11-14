@@ -8,7 +8,7 @@
     vocabQuery: '',
     slowSpeech: false,
     sfxEnabled: true,
-    cuteFont: true,
+    fontModeIdx: 0,
     uiScale: 1,
     stars: Number(localStorage.getItem('en120002_stars') || 0),
     learnedWords: new Set(JSON.parse(localStorage.getItem('en120002_learned') || '[]')),
@@ -1259,6 +1259,27 @@
 
   // ==================== INITIALIZATION & GLOBAL EVENTS ====================
   function init() {
+    const FONT_MODES = [
+      { key: 'mali', label: '🌸 ฟอนต์: มะลิน่ารัก' },
+      { key: 'itim', label: '🎈 ฟอนต์: ไอติมการ์ตูน' },
+      { key: 'kodchasan', label: '🧸 ฟอนต์: กชสารหัวกลม' }
+    ];
+    const savedFont = localStorage.getItem('en120002_font');
+    const savedFontIdx = FONT_MODES.findIndex(f => f.key === savedFont);
+    if (savedFontIdx >= 0) state.fontModeIdx = savedFontIdx;
+
+    function applyFontMode() {
+      const mode = FONT_MODES[state.fontModeIdx] || FONT_MODES[0];
+      document.body.dataset.font = mode.key;
+      const btn = document.getElementById('toggleFontBtn');
+      if (btn) {
+        btn.classList.add('active');
+        btn.textContent = mode.label;
+      }
+      localStorage.setItem('en120002_font', mode.key);
+    }
+
+    applyFontMode();
     applyUnitTheme();
     updateStarUI();
 
@@ -1301,13 +1322,12 @@
       });
     });
 
-    // Font switcher
+    // Font switcher (3-way cute Thai + English fonts)
     const fontBtn = document.getElementById('toggleFontBtn');
     fontBtn.addEventListener('click', () => {
-      state.cuteFont = !state.cuteFont;
-      document.body.classList.toggle('clean-font-mode', !state.cuteFont);
-      fontBtn.classList.toggle('active', state.cuteFont);
-      fontBtn.textContent = state.cuteFont ? '🎨 ฟอนต์: น่ารัก' : '📖 ฟอนต์: อ่านสบาย';
+      playTone('click');
+      state.fontModeIdx = (state.fontModeIdx + 1) % FONT_MODES.length;
+      applyFontMode();
     });
 
     const slowBtn = document.getElementById('toggleSlowBtn');
@@ -1515,7 +1535,7 @@
     // PWA Service Worker & Install Button
     let deferredInstallPrompt = null;
     if ('serviceWorker' in navigator && /^https?:/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
