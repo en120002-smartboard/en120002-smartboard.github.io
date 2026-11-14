@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&family=Mitr:wght@400;500;600;700&family=Sarabun:wght@500;700;800&display=swap');
-
 :root {
   --ui-scale: 1;
-  --font-cute: 'Fredoka', 'Mitr', 'Mali', sans-serif;
-  --font-sub: 'Fredoka', 'Mali', 'Mitr', sans-serif;
-  --font-clean: 'Fredoka', 'Sarabun', sans-serif;
-  --active-font: var(--font-cute);
+  --font-mali: 'Fredoka', 'Mali', sans-serif;
+  --font-itim: 'Fredoka', 'Itim', sans-serif;
+  --font-kodchasan: 'Fredoka', 'Kodchasan', sans-serif;
+  --active-font: var(--font-mali);
 
   --bg-sky: #E0F2FE;
   --bg-cream: #FFFDF7;
@@ -24,14 +22,25 @@
   --shadow-pop: 0 14px 34px rgba(15, 23, 42, 0.14);
 }
 
-body.clean-font-mode {
-  --active-font: var(--font-clean);
+body[data-font="mali"] {
+  --active-font: var(--font-mali);
 }
 
-* {
+body[data-font="itim"] {
+  --active-font: var(--font-itim);
+}
+
+body[data-font="kodchasan"] {
+  --active-font: var(--font-kodchasan);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: var(--active-font);
 }
 
 html {
@@ -54,7 +63,12 @@ body {
   overflow-x: hidden;
 }
 
-button, input, select {
+button, input, select, option, optgroup, textarea, code {
+  font-family: var(--active-font);
+}
+
+input::placeholder,
+textarea::placeholder {
   font-family: var(--active-font);
 }
 
@@ -184,7 +198,6 @@ button, input, select {
 }
 
 .brand-meta p {
-  font-family: var(--font-sub);
   font-size: 0.88rem;
   color: #E0F2FE;
   font-weight: 600;
@@ -307,7 +320,6 @@ button, input, select {
 }
 
 .nav-tab .tab-sub {
-  font-family: var(--font-sub);
   font-size: 0.74rem;
   font-weight: 600;
   color: #64748B;
@@ -546,7 +558,6 @@ button, input, select {
 }
 
 .gallery-card p {
-  font-family: var(--font-sub);
   padding: 0.55rem 0.7rem;
   font-size: 0.84rem;
   font-weight: 700;
@@ -765,7 +776,6 @@ button, input, select {
 }
 
 .vocab-pron {
-  font-family: var(--font-sub);
   font-size: 0.9rem;
   color: #0284C7;
   font-weight: 700;
@@ -782,7 +792,6 @@ button, input, select {
 }
 
 .vocab-example {
-  font-family: var(--font-sub);
   font-size: 0.88rem;
   color: #475569;
   background: #F8FAFC;
@@ -848,14 +857,12 @@ button, input, select {
 }
 
 .sent-pron {
-  font-family: var(--font-sub);
   font-size: 0.88rem;
   color: #0284C7;
   font-weight: 700;
 }
 
 .sent-th {
-  font-family: var(--font-sub);
   font-size: 0.98rem;
   color: #334155;
   margin-top: 0.15rem;
@@ -953,7 +960,6 @@ button, input, select {
 }
 
 .chat-th {
-  font-family: var(--font-sub);
   font-size: 0.94rem;
   color: #475569;
   margin-top: 0.2rem;
@@ -1016,7 +1022,6 @@ button, input, select {
 }
 
 .sign-body p {
-  font-family: var(--font-sub);
   font-size: 0.88rem;
   color: #475569;
   font-weight: 600;
@@ -1110,7 +1115,6 @@ button, input, select {
 }
 
 .hotline-phrase {
-  font-family: var(--font-sub);
   margin: 0.6rem 0;
   padding: 0.55rem;
   background: #FFFFFF;
@@ -1188,7 +1192,6 @@ button, input, select {
 }
 
 .bag-feedback {
-  font-family: var(--font-sub);
   min-height: 72px;
   padding: 0.7rem;
   border-radius: 16px;
@@ -1234,7 +1237,6 @@ button, input, select {
 }
 
 .gobag-item .g-th {
-  font-family: var(--font-sub);
   font-size: 0.86rem;
   color: #475569;
   font-weight: 600;
