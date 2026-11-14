@@ -260,7 +260,16 @@
 
   function openModal(imgSrc, titleHtml, bodyHtml, speakText) {
     const backdrop = document.getElementById('spotlightModal');
-    document.getElementById('modalImg').src = imgSrc;
+    const box = document.getElementById('modalBox');
+    const imgEl = document.getElementById('modalImg');
+    if (imgSrc) {
+      imgEl.src = imgSrc;
+      imgEl.style.display = 'block';
+      box?.classList.remove('compact-modal');
+    } else {
+      imgEl.style.display = 'none';
+      box?.classList.add('compact-modal');
+    }
     document.getElementById('modalTitle').innerHTML = titleHtml;
     document.getElementById('modalBody').innerHTML = bodyHtml;
     const speakBtn = document.getElementById('modalSpeakBtn');
@@ -1288,32 +1297,75 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Hero Badges Modal
-    document.getElementById('openBadgesBtn').addEventListener('click', () => {
-      playTone('good');
+    // Hero Badges Modal (compact & fits comfortably inside screen)
+    function openBadgesModal() {
       const s = state.stars;
       const badges = [
-        { need: 0, icon: '🌱', name: 'นักสำรวจน้อย', desc: 'เริ่มต้นเรียนรู้ภาษาอังกฤษเอาชีวิตรอด' },
-        { need: 40, icon: '🧭', name: 'ผู้นำทางปลอดภัย', desc: 'สะสมครบ 40 ดาว รู้จักคำศัพท์และเส้นทางหนีภัย' },
-        { need: 90, icon: '🦸', name: 'ฮีโร่กู้ชีพมือโปร', desc: 'สะสมครบ 90 ดาว สื่อสารขอความช่วยเหลือได้คล่องแคล่ว' },
-        { need: 150, icon: '👑', name: 'กัปตันพิชิตภัยพิบัติสูงสุด', desc: 'สะสมครบ 150 ดาว พิชิตครบทุกบทเรียนและภารกิจ!' }
+        { need: 0, icon: '🌱', name: 'นักสำรวจน้อย', desc: 'เริ่มต้นเรียนรู้ (0⭐)' },
+        { need: 40, icon: '🧭', name: 'ผู้นำทางปลอดภัย', desc: 'สะสมครบ 40 ดาว' },
+        { need: 90, icon: '🦸', name: 'ฮีโร่กู้ชีพมือโปร', desc: 'สะสมครบ 90 ดาว' },
+        { need: 150, icon: '👑', name: 'กัปตันพิชิตภัยพิบัติ', desc: 'สะสมครบ 150 ดาว!' }
       ];
+      const nextBadge = badges.find(b => s < b.need);
+      const progressText = nextBadge
+        ? `อีก <strong>${nextBadge.need - s} ⭐</strong> จะปลดล็อก "${nextBadge.icon} ${nextBadge.name}"`
+        : '🎉 ปลดล็อกครบทุกเหรียญตราสูงสุดแล้ว!';
+
+      const earnWays = [
+        ['🔊 +2⭐', 'กดฟังคำศัพท์/ประโยคใหม่'],
+        ['🎒 +2⭐', 'หยิบของจำเป็นใส่เป้ / ครบ 9 ชิ้น +15⭐'],
+        ['🪪 +3⭐', 'พูดแนะนำตัวจากบัตรฉุกเฉิน'],
+        ['🏆 +4⭐', 'ตอบเกมคำถาม (Game Show) ถูก'],
+        ['🎧 +5⭐', 'ทายเสียง / สืบป้าย / โทร 1669 / พากย์ละคร'],
+        ['🗺️ +12⭐', 'พาครอบครัวหนีภัยถึงที่หมาย (+5⭐ ดาวโบนัส)']
+      ];
+
       openModal(
-        'assets/cover_hero.jpg',
-        `🏆 สมุดสะสมเหรียญตราฮีโร่ • มีดาวสะสม ${s} ⭐`,
-        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        null,
+        `🏆 สมุดสะสมเหรียญตราฮีโร่ • <span style="color:#D97706">${s} ⭐</span>`,
+        `<div style="font-size:0.86rem;color:#0369A1;background:#E0F2FE;padding:0.4rem 0.7rem;border-radius:12px;margin-bottom:0.55rem">
+          ${progressText}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.55rem">
           ${badges.map(b => {
             const unlocked = s >= b.need;
-            return `<div style="padding:0.8rem;border-radius:16px;border:2.5px solid ${unlocked ? '#22C55E' : '#CBD5E1'};background:${unlocked ? '#DCFCE7' : '#F8FAFC'};opacity:${unlocked ? 1 : 0.6}">
-              <div style="font-size:1.8rem">${b.icon} ${unlocked ? '✅' : '🔒'}</div>
-              <div style="font-weight:700;color:#0F172A">${b.name}</div>
-              <div style="font-size:0.82rem;color:#475569">${b.desc}</div>
+            return `<div style="padding:0.48rem 0.6rem;border-radius:14px;border:2px solid ${unlocked ? '#22C55E' : '#CBD5E1'};background:${unlocked ? '#DCFCE7' : '#F8FAFC'};opacity:${unlocked ? 1 : 0.72}">
+              <div style="font-weight:700;color:#0F172A;font-size:0.88rem">${b.icon} ${b.name} ${unlocked ? '✅' : '🔒'}</div>
+              <div style="font-size:0.75rem;color:#475569">${b.desc}</div>
             </div>`;
           }).join('')}
         </div>
-        <div style="margin-top:0.85rem;font-size:0.9rem;color:#475569">💡 ฝึกออกเสียงคำศัพท์แล้ว <strong>${state.learnedWords.size}</strong> คำ! ยิ่งฝึกฟังและเล่นเกม ยิ่งได้ดาวสะสมเพิ่มนะ!</div>`,
+        <div style="background:#FFFBEB;border:2px dashed #F59E0B;border-radius:14px;padding:0.55rem 0.7rem">
+          <div style="font-weight:700;font-size:0.86rem;color:#B45309;margin-bottom:0.35rem">🎯 วิธีเก็บดาวสะสมแต้มในห้องเรียน:</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.25rem 0.55rem;font-size:0.76rem;color:#334155">
+            ${earnWays.map(([pts, act]) => `<div><strong style="color:#D97706">${pts}</strong> ${act}</div>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;margin-top:0.55rem;font-size:0.8rem;color:#475569">
+          <span>💡 ฝึกคำศัพท์แล้ว <strong>${state.learnedWords.size}</strong> คำ (จำให้อัตโนมัติ)</span>
+          <button id="resetStarsBtn" style="border:1.5px solid #FCA5A5;background:#FEF2F2;color:#B91C1C;border-radius:10px;padding:0.2rem 0.55rem;font-size:0.76rem;font-weight:700;cursor:pointer">🔄 เริ่มนับ 0 ⭐ ใหม่</button>
+        </div>`,
         null
       );
+
+      document.getElementById('resetStarsBtn')?.addEventListener('click', () => {
+        if (!window.confirm('ต้องการเริ่มนับดาวสะสม 0 ⭐ และคำศัพท์ใหม่สำหรับห้องเรียนถัดไปใช่หรือไม่?')) return;
+        state.stars = 0;
+        state.learnedWords.clear();
+        try {
+          localStorage.setItem('en120002_stars', '0');
+          localStorage.setItem('en120002_learned', '[]');
+        } catch (_) {}
+        updateStarUI();
+        renderVocabCards();
+        playTone('click');
+        openBadgesModal();
+      });
+    }
+
+    document.getElementById('openBadgesBtn').addEventListener('click', () => {
+      playTone('good');
+      openBadgesModal();
     });
 
     // Tab switching
@@ -1509,15 +1561,19 @@
       startQuiz();
     });
 
-    // Modal close
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
+    // Modal close (buttons, backdrop click & Escape key)
+    function handleCloseModal() {
       window.speechSynthesis?.cancel();
       closeModal();
-    });
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', handleCloseModal);
+    document.getElementById('modalTopCloseBtn')?.addEventListener('click', handleCloseModal);
     document.getElementById('spotlightModal').addEventListener('click', e => {
-      if (e.target.id === 'spotlightModal') {
-        window.speechSynthesis?.cancel();
-        closeModal();
+      if (e.target.id === 'spotlightModal') handleCloseModal();
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('spotlightModal').classList.contains('open')) {
+        handleCloseModal();
       }
     });
 
@@ -1530,11 +1586,15 @@
     bindIdCardBuilder();
     startQuiz();
 
-    // Deep-link ?tab=
-    const urlTab = new URLSearchParams(window.location.search).get('tab');
+    // Deep-link ?tab= and ?modal=
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlTab = urlParams.get('tab');
     if (urlTab) {
       const targetTab = document.querySelector(`.nav-tab[data-tab="${urlTab}"]`);
       if (targetTab) targetTab.click();
+    }
+    if (urlParams.get('modal') === 'badges') {
+      openBadgesModal();
     }
 
     // PWA Service Worker & Install Button
@@ -1559,7 +1619,7 @@
           return;
         }
         openModal(
-          'assets/cover_hero.jpg',
+          null,
           '📲 วิธีติดตั้งเป็นแอปไว้เปิดสอนตอนไม่มีอินเทอร์เน็ต (~3.7 MB)',
           `<div style="font-size:1.02rem;color:#1E293B;line-height:1.7">
             <p style="margin-bottom:0.6rem">✅ <strong>ขณะนี้เบราว์เซอร์ได้จำคำศัพท์ รูปภาพ และเกมทั้ง 4 บทไว้ในเครื่องเรียบร้อยแล้ว!</strong></p>

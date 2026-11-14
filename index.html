@@ -395,12 +395,13 @@
 
   <!-- ==================== CLASSROOM SPOTLIGHT MODAL ==================== -->
   <div id="spotlightModal" class="modal-backdrop">
-    <div class="modal-box">
+    <div class="modal-box" id="modalBox">
+      <button id="modalTopCloseBtn" class="modal-top-close" title="ปิดหน้าต่าง (Esc)">✕</button>
       <img id="modalImg" src="assets/u1_disasters.jpg" alt="Spotlight" class="modal-img">
       <div class="modal-content">
-        <div id="modalTitle" style="font-weight:700;font-size:1.38rem;margin-bottom:0.65rem"></div>
+        <div id="modalTitle" class="modal-title"></div>
         <div id="modalBody"></div>
-        <div style="display:flex;justify-content:flex-end;gap:0.6rem;margin-top:1.15rem">
+        <div class="modal-footer">
           <button id="modalSpeakBtn" class="btn-candy">🔊 ฟังเสียงภาษาอังกฤษ</button>
           <button id="closeModalBtn" class="btn-candy secondary">✖ ปิดหน้าต่าง</button>
         </div>
