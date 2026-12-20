@@ -4,6 +4,7 @@ window.BOOK_DATA = {
     titleTh: 'ภาษาอังกฤษเพื่อเอาชีวิตรอดจากภัยพิบัติทางธรรมชาติ',
     titleEn: 'English for Natural Disaster Survival',
     level: 'ระดับประถมศึกษา (3 หน่วยกิต • 120 ชั่วโมง)',
+    curriculum: 'หลักสูตรส่งเสริมการเรียนรู้เพื่อคุณวุฒิตามระดับการศึกษาขั้นพื้นฐาน พุทธศักราช 2567 (ฉบับปรับปรุง พ.ศ. 2569)',
     heroImg: 'assets/cover_hero.jpg'
   },
 
@@ -175,8 +176,8 @@ window.BOOK_DATA = {
     {
       id: 4,
       code: 'บทที่ 4',
-      titleTh: 'การเตรียมพร้อมและวางแผนรับมือภัยพิบัติ',
-      titleEn: 'Reading for Disaster Awareness & Planning',
+      titleTh: 'การเตรียมพร้อมและวางแผน',
+      titleEn: 'Reading for Disaster Awareness & Survival Planning',
       color: '#15803D',
       accent: '#16A34A',
       bgSoft: '#DCFCE7',
